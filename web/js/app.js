@@ -51,8 +51,8 @@
     $('hCenter').textContent = center.mean.toExponential(6) + ' mm⁻¹';
     $('stringTotal').textContent = bom.totalExactLength.toFixed(2) + ' mm exact / ' + bom.totalSuggestedLength.toFixed(2) + ' mm with allowance';
 
-    const frameX = 2 * p.a * p.span + 7;
-    const frameY = 2 * p.b * p.span + 7;
+    const frameX = 2 * p.a * p.span + 5;
+    const frameY = 2 * p.b * p.span + 5;
     const fits = frameX <= 180 && frameY <= 180;
     $('bedFit').textContent = frameX.toFixed(1) + ' × ' + frameY.toFixed(1) + ' mm ' + (fits ? '(fits 180 × 180)' : '(does not fit 180 × 180)');
     $('bedFit').className = fits ? 'ok' : 'bad';
@@ -71,6 +71,19 @@
 
   $('resetView').addEventListener('click', function () {
     renderer.set({ yaw: -0.72, pitch: 0.82, zoom: 1 });
+  });
+  document.querySelectorAll('[data-view]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      const state = renderer.state;
+      const action = button.getAttribute('data-view');
+      const step = 0.14;
+      if (action === 'left') renderer.set({ yaw: state.yaw - step });
+      else if (action === 'right') renderer.set({ yaw: state.yaw + step });
+      else if (action === 'up') renderer.set({ pitch: Math.max(-1.45, state.pitch - step) });
+      else if (action === 'down') renderer.set({ pitch: Math.min(1.45, state.pitch + step) });
+      else if (action === 'zoom-in') renderer.set({ zoom: Math.min(2.8, state.zoom * 1.12) });
+      else if (action === 'zoom-out') renderer.set({ zoom: Math.max(0.45, state.zoom * 0.9) });
+    });
   });
   $('exportFrame').addEventListener('click', function () {
     const p = currentParams();

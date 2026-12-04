@@ -26,8 +26,8 @@
     function resize() {
       const ratio = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
-      const w = Math.max(320, Math.floor(rect.width * ratio));
-      const h = Math.max(320, Math.floor(rect.height * ratio));
+      const w = Math.max(1, Math.floor(rect.width * ratio));
+      const h = Math.max(1, Math.floor(rect.height * ratio));
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       return { w: w, h: h, ratio: ratio };
     }
@@ -134,7 +134,14 @@
       const kCenter = window.HyparMath.curvatureAt(0, 0, state.params.a, state.params.b);
       ctx.fillStyle = 'rgba(255,255,255,0.82)';
       ctx.font = String(11 * ratio) + 'px Verdana, sans-serif';
-      ctx.fillText('K(0,0) = ' + kCenter.gaussian.toExponential(5) + ' mm⁻²   H(0,0) = ' + kCenter.mean.toExponential(5) + ' mm⁻¹', 14 * ratio, h - 15 * ratio);
+      const kText = 'K(0,0) = ' + kCenter.gaussian.toExponential(5) + ' mm⁻²';
+      const hText = 'H(0,0) = ' + kCenter.mean.toExponential(5) + ' mm⁻¹';
+      if (ctx.measureText(kText + '   ' + hText).width <= w - 28 * ratio) {
+        ctx.fillText(kText + '   ' + hText, 14 * ratio, h - 15 * ratio);
+      } else {
+        ctx.fillText(kText, 14 * ratio, h - 31 * ratio);
+        ctx.fillText(hText, 14 * ratio, h - 13 * ratio);
+      }
       ctx.restore();
       state.dirty = false;
     }
@@ -158,6 +165,21 @@
       state.zoom = Math.max(0.45, Math.min(2.8, state.zoom * (event.deltaY < 0 ? 1.08 : 0.925)));
       render();
     }, { passive: false });
+    canvas.addEventListener('keydown', function (event) {
+      const rotateStep = event.shiftKey ? 0.18 : 0.07;
+      let handled = true;
+      if (event.key === 'ArrowLeft') state.yaw -= rotateStep;
+      else if (event.key === 'ArrowRight') state.yaw += rotateStep;
+      else if (event.key === 'ArrowUp') state.pitch = Math.max(-1.45, Math.min(1.45, state.pitch - rotateStep));
+      else if (event.key === 'ArrowDown') state.pitch = Math.max(-1.45, Math.min(1.45, state.pitch + rotateStep));
+      else if (event.key === '+' || event.key === '=') state.zoom = Math.min(2.8, state.zoom * 1.08);
+      else if (event.key === '-' || event.key === '_') state.zoom = Math.max(0.45, state.zoom * 0.925);
+      else handled = false;
+      if (handled) {
+        event.preventDefault();
+        render();
+      }
+    });
     window.addEventListener('resize', render);
 
     return { set: set, render: render, state: state };

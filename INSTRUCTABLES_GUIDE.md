@@ -206,7 +206,7 @@ Open `web/index.html` in a browser. The studio runs locally and does not require
 - visibility of each ruling family;
 - surface and label visibility.
 
-The canvas can be dragged to rotate the saddle and scrolled to zoom. Export buttons generate a parametric binary frame STL, cradle STL, SVG template, or JSON BOM locally in the browser.
+The canvas can be dragged horizontally to rotate the saddle and scrolled to zoom. On-screen view buttons and keyboard controls provide non-dragging alternatives. Export buttons generate a parametric binary frame STL, cradle STL, SVG template, or JSON BOM locally in the browser.
 
 Suggested figure caption:
 

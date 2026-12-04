@@ -9,28 +9,28 @@
 </head>
 <body>
   <header class="hero">
-    <div>
-      <p class="eyebrow">Offline parametric CAD + mathematics studio</p>
-      <h1>Doubly-Ruled Saddle String-Sculpture Lab</h1>
-      <p class="lede">Explore <em>z = x²/a² − y²/b²</em>, rotate its two exact straight-ruling families, inspect curvature, and export printable binary STL plus deterministic SVG string templates. No CDN, server, account, or network dependency.</p>
-    </div>
+    <h1>Doubly-Ruled Saddle String-Sculpture Lab</h1>
   </header>
 
   <main class="layout">
     <section class="panel controls" aria-labelledby="controls-title">
       <h2 id="controls-title">Parameters</h2>
-      <label>a — x curvature scale <output id="aValue">24.0</output>
+      <div class="field">
+        <label for="a">a — x curvature scale</label><output id="aValue" for="a">24.0</output>
         <input id="a" type="range" min="14" max="36" step="0.5" value="24">
-      </label>
-      <label>b — y curvature scale <output id="bValue">27.0</output>
+      </div>
+      <div class="field">
+        <label for="b">b — y curvature scale</label><output id="bValue" for="b">27.0</output>
         <input id="b" type="range" min="14" max="36" step="0.5" value="27">
-      </label>
-      <label>span — half-range in u/v <output id="spanValue">3.00</output>
+      </div>
+      <div class="field">
+        <label for="span">span — half-range in u/v</label><output id="spanValue" for="span">3.00</output>
         <input id="span" type="range" min="1.8" max="3.4" step="0.05" value="3">
-      </label>
-      <label>strings per family <output id="countValue">9</output>
+      </div>
+      <div class="field">
+        <label for="count">strings per family</label><output id="countValue" for="count">9</output>
         <input id="count" type="range" min="3" max="21" step="1" value="9">
-      </label>
+      </div>
 
       <div class="toggles" aria-label="Display toggles">
         <label><input id="showU" type="checkbox" checked> U rulings</label>
@@ -52,8 +52,18 @@
     </section>
 
     <section class="viewport-card" aria-label="Interactive three-dimensional saddle viewport">
-      <canvas id="studioCanvas" aria-label="Rotatable doubly ruled hyperbolic paraboloid rendering"></canvas>
-      <p class="hint">Drag to rotate. Scroll to zoom. Red is the fixed-u family; blue is the fixed-v family.</p>
+      <div class="canvas-shell">
+        <canvas id="studioCanvas" tabindex="0" role="application" aria-describedby="canvasInstructions" aria-label="Interactive rotatable doubly ruled hyperbolic paraboloid rendering"></canvas>
+        <div class="view-pad" aria-label="Viewport controls">
+          <button type="button" data-view="left" aria-label="Rotate left">←</button>
+          <button type="button" data-view="up" aria-label="Tilt up">↑</button>
+          <button type="button" data-view="right" aria-label="Rotate right">→</button>
+          <button type="button" data-view="down" aria-label="Tilt down">↓</button>
+          <button type="button" data-view="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" data-view="zoom-out" aria-label="Zoom out">−</button>
+        </div>
+      </div>
+      <p class="hint" id="canvasInstructions">Drag horizontally to rotate. Scroll or use the view buttons. Keyboard users can focus the canvas, rotate with arrow keys, and zoom with + or −. Red is the fixed-u family; blue is the fixed-v family.</p>
     </section>
 
     <aside class="panel metrics" aria-labelledby="metrics-title">
