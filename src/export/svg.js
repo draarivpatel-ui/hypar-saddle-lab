@@ -2,6 +2,7 @@ import { buildStringBOM } from '../math/saddle.js';
 import { patchCorners } from '../geometry/model.js';
 
 function f(value, digits = 3) {
+  if (!Number.isFinite(Number(value))) throw new RangeError('SVG coordinates must be finite');
   return Number(value).toFixed(digits);
 }
 
@@ -31,12 +32,15 @@ export function renderAssemblySvg(params = {}) {
     (drawingWidth - 2 * margin) / Math.max(1e-9, maxX - minX),
     (drawingHeight - 2 * margin) / Math.max(1e-9, maxY - minY),
   );
+  if (!Number.isFinite(scale) || scale <= 0) throw new RangeError('SVG projection scale must be finite and positive');
   const project = (p) => ({
     x: margin + (p.x - minX) * scale,
     y: drawingHeight - margin - (p.y - minY) * scale,
   });
   const width = drawingWidth + panel;
-  const height = drawingHeight + 96;
+  const tableEndY = 54 + bom.rows.length * 10;
+  const noteY = Math.max(drawingHeight + 20, tableEndY + 32);
+  const height = Math.max(drawingHeight + 96, noteY + 34);
   const lines = [];
   lines.push('<?xml version="1.0" encoding="UTF-8"?>');
   lines.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${f(width, 1)}mm" height="${f(height, 1)}mm" viewBox="0 0 ${f(width, 1)} ${f(height, 1)}">`);
@@ -80,7 +84,6 @@ export function renderAssemblySvg(params = {}) {
   lines.push(`<text x="${tableX}" y="${f(y + 8)}" class="tiny">total exact: ${f(bom.totalExactLength, 2)} mm</text>`);
   lines.push(`<text x="${tableX}" y="${f(y + 18)}" class="tiny">total suggested: ${f(bom.totalSuggestedLength, 2)} mm</text>`);
 
-  const noteY = drawingHeight + 20;
   lines.push(`<text x="${margin}" y="${noteY}" class="label">Assembly sequence: install all red U-family strings first, then all blue V-family strings. Match each label to the same indexed valley on the frame edge.</text>`);
   lines.push(`<text x="${margin}" y="${noteY + 12}" class="tiny">This template is generated deterministically from parameters only; it contains no external resources or machine-specific paths.</text>`);
   lines.push('</svg>');

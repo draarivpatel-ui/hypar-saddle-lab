@@ -1,4 +1,4 @@
-import { assertSaddleParams, uvToPoint, evenlySpacedConstants } from '../math/saddle.js';
+import { assertSaddleParams, uvToPoint, pointToUv, evenlySpacedConstants } from '../math/saddle.js';
 import {
   Mesh,
   vec,
@@ -32,6 +32,12 @@ export const FRAME_DEFAULTS = Object.freeze({
 
 function mix(p, q, t) {
   return add(scale(p, 1 - t), scale(q, t));
+}
+
+function assertValidPrintMesh(report, kind) {
+  if (!report.watertight || !report.positiveVolume) {
+    throw new Error(`${kind} mesh validation failed for the supplied parameters: watertight=${report.watertight}, positiveVolume=${report.positiveVolume}`);
+  }
 }
 
 export function patchCorners(params = {}) {
@@ -101,7 +107,12 @@ export function buildFrameModel(params = {}, fabrication = {}) {
       teeth.push({ edge: edge.name, boundaryIndex: j, t, center: toothCenter });
     }
 
-    const constants = evenlySpacedConstants(edge.count, p.span);
+    const baseConstants = evenlySpacedConstants(edge.count, p.span);
+    const startUv = pointToUv(edge.start.x, edge.start.y, p.a, p.b);
+    const endUv = pointToUv(edge.end.x, edge.end.y, p.a, p.b);
+    const constants = endUv[edge.anchorFamily] >= startUv[edge.anchorFamily]
+      ? baseConstants
+      : [...baseConstants].reverse();
     constants.forEach((constant, i) => {
       const t = (i + 1) / (edge.count + 1);
       const position = mix(edge.start, edge.end, t);
@@ -121,6 +132,7 @@ export function buildFrameModel(params = {}, fabrication = {}) {
   }
 
   const report = mesh.validate();
+  assertValidPrintMesh(report, 'frame');
   return {
     kind: 'frame',
     mesh,
@@ -256,6 +268,7 @@ export function buildCradleModel(params = {}, options = {}) {
   });
 
   const report = mesh.validate();
+  assertValidPrintMesh(report, 'cradle');
   return {
     kind: 'cradle',
     mesh,

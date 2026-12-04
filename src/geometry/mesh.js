@@ -49,6 +49,10 @@ function keyOf(p, digits = 5) {
   return `${p.x.toFixed(digits)},${p.y.toFixed(digits)},${p.z.toFixed(digits)}`;
 }
 
+function isFinitePoint(p) {
+  return Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z);
+}
+
 export class Mesh {
   constructor(name = 'mesh') {
     this.name = name;
@@ -56,8 +60,12 @@ export class Mesh {
   }
 
   addTriangle(a, b, c) {
+    if (!isFinitePoint(a) || !isFinitePoint(b) || !isFinitePoint(c)) {
+      throw new Error(`${this.name}: triangle vertices must be finite`);
+    }
     const n = cross(sub(b, a), sub(c, a));
-    if (length(n) < 1e-10) throw new Error(`${this.name}: degenerate triangle`);
+    const normalLength = length(n);
+    if (!Number.isFinite(normalLength) || normalLength < 1e-10) throw new Error(`${this.name}: degenerate triangle`);
     this.triangles.push([{ ...a }, { ...b }, { ...c }]);
   }
 
@@ -199,8 +207,10 @@ export function validateTriangles(triangles, name = 'mesh') {
   const directed = new Map();
   const vertexKeys = new Set();
   let degenerate = 0;
+  let nonFiniteVertices = 0;
 
   for (const tri of triangles) {
+    for (const point of tri) if (!isFinitePoint(point)) nonFiniteVertices += 1;
     const keys = tri.map((p) => keyOf(p));
     if (new Set(keys).size !== 3) degenerate += 1;
     for (let i = 0; i < 3; i += 1) {
@@ -235,15 +245,18 @@ export function validateTriangles(triangles, name = 'mesh') {
     vertices: vertexKeys.size,
     edges: undirected.size,
     degenerate,
+    nonFiniteVertices,
     badEdges,
-    edgeManifold: badEdges.length === 0 && degenerate === 0,
-    watertight: badEdges.length === 0 && degenerate === 0,
+    edgeManifold: badEdges.length === 0 && degenerate === 0 && nonFiniteVertices === 0,
+    watertight: badEdges.length === 0 && degenerate === 0 && nonFiniteVertices === 0,
     signedVolume: volume,
     positiveVolume: volume > 0,
     surfaceArea: mesh.surfaceArea(),
     bounds: mesh.bounds(),
   };
 }
+
+const FLOAT32_MAX = 3.4028234663852886e38;
 
 export function writeBinarySTL(mesh, solidName = mesh.name || 'hypar') {
   const triangles = mesh.triangles;
@@ -255,6 +268,9 @@ export function writeBinarySTL(mesh, solidName = mesh.name || 'hypar') {
   for (const [a, b, c] of triangles) {
     const n = triangleNormal(a, b, c);
     for (const value of [n.x, n.y, n.z, a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z]) {
+      if (!Number.isFinite(value) || Math.abs(value) > FLOAT32_MAX) {
+        throw new RangeError(`${mesh.name}: STL values must be finite and within the binary float32 range`);
+      }
       buffer.writeFloatLE(value, offset);
       offset += 4;
     }

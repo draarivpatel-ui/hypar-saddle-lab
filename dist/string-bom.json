@@ -62,9 +62,9 @@
         "y": -56.7,
         "z": -3.6000000000000005
       },
-      "exactLength": 108.61325885912824,
+      "exactLength": 108.61325885912825,
       "measuredLength": 108.61325885912825,
-      "suggestedCutLength": 128.61325885912822
+      "suggestedCutLength": 128.61325885912825
     },
     {
       "id": "U-04",
@@ -138,9 +138,9 @@
         "y": -24.30000000000001,
         "z": 3.599999999999998
       },
-      "exactLength": 108.61325885912824,
+      "exactLength": 108.61325885912825,
       "measuredLength": 108.61325885912825,
-      "suggestedCutLength": 128.61325885912822
+      "suggestedCutLength": 128.61325885912825
     },
     {
       "id": "U-08",
@@ -157,9 +157,9 @@
         "y": -16.19999999999999,
         "z": 5.400000000000002
       },
-      "exactLength": 108.91115645332208,
+      "exactLength": 108.91115645332209,
       "measuredLength": 108.91115645332208,
-      "suggestedCutLength": 128.91115645332206
+      "suggestedCutLength": 128.9111564533221
     },
     {
       "id": "U-09",
@@ -233,9 +233,9 @@
         "y": 56.7,
         "z": -3.6000000000000005
       },
-      "exactLength": 108.61325885912824,
+      "exactLength": 108.61325885912825,
       "measuredLength": 108.61325885912825,
-      "suggestedCutLength": 128.61325885912822
+      "suggestedCutLength": 128.61325885912825
     },
     {
       "id": "V-04",
@@ -309,9 +309,9 @@
         "y": 24.30000000000001,
         "z": 3.599999999999998
       },
-      "exactLength": 108.61325885912824,
+      "exactLength": 108.61325885912825,
       "measuredLength": 108.61325885912825,
-      "suggestedCutLength": 128.61325885912822
+      "suggestedCutLength": 128.61325885912825
     },
     {
       "id": "V-08",
@@ -328,9 +328,9 @@
         "y": 16.19999999999999,
         "z": 5.400000000000002
       },
-      "exactLength": 108.91115645332208,
+      "exactLength": 108.91115645332209,
       "measuredLength": 108.91115645332208,
-      "suggestedCutLength": 128.91115645332206
+      "suggestedCutLength": 128.9111564533221
     },
     {
       "id": "V-09",
@@ -352,6 +352,6 @@
       "suggestedCutLength": 129.32684940123355
     }
   ],
-  "totalExactLength": 1957.890271149673,
-  "totalSuggestedLength": 2317.890271149673
+  "totalExactLength": 1957.8902711496733,
+  "totalSuggestedLength": 2317.8902711496735
 }

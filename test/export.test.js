@@ -27,6 +27,17 @@ test('SVG export is self-contained and contains exact indexed lengths', () => {
   }
 });
 
+test('SVG export keeps maximum-count BOM rows inside the declared viewBox', () => {
+  const svg = renderAssemblySvg({ countU: 200, countV: 200 });
+  const viewBox = /<svg[^>]*viewBox="[^"]*?\s([\d.]+)"/.exec(svg);
+  assert.ok(viewBox, 'missing numeric viewBox height');
+  const height = Number(viewBox[1]);
+  const ys = [...svg.matchAll(/\sy="([\d.eE+-]+)"/g)].map((match) => Number(match[1]));
+  assert.equal(ys.length > 0, true);
+  assert.equal(Math.max(...ys) <= height, true, `max y ${Math.max(...ys)} exceeds viewBox height ${height}`);
+  assert.equal(svg.includes('Infinity') || svg.includes('NaN'), false);
+});
+
 test('CLI kit generation writes all required deterministic artifacts', (t) => {
   const out = join(process.cwd(), '.test-output');
   t.after(() => rmSync(out, { recursive: true, force: true }));
@@ -60,4 +71,17 @@ test('web studio is offline-only and uses no external runtime resources', () => 
     assert.ok(html.includes(file), `index.html does not reference ${file}`);
     assert.equal(existsSync(join(process.cwd(), 'web', file)), true, `${file} missing`);
   }
+});
+
+test('web studio exposes keyboard-operable viewport controls and standalone title hierarchy', () => {
+  const html = readFileSync(join(process.cwd(), 'web', 'index.html'), 'utf8');
+  const css = readFileSync(join(process.cwd(), 'web', 'css', 'studio.css'), 'utf8');
+  assert.match(html, /<canvas[^>]*tabindex="0"/);
+  assert.match(html, /<canvas[^>]*role="application"/);
+  assert.match(html, /data-view="left"/);
+  assert.match(html, /data-view="zoom-in"/);
+  assert.match(html, /<label for="a">/);
+  assert.doesNotMatch(html, /class="eyebrow"|class="lede"/);
+  assert.match(css, /touch-action:\s*pan-y/);
+  assert.match(css, /:focus-visible/);
 });

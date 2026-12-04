@@ -128,6 +128,17 @@ test('string BOM is deterministic, indexed, and totals exact segment lengths', (
   assert.ok(bom1.totalExactLength > 0);
 });
 
+test('string BOM rejects parameter combinations whose coordinates or lengths are not finite', () => {
+  assert.throws(() => buildStringBOM({ a: 1e200, b: 1e200, span: 1e200 }), /finite/i);
+  assert.throws(() => buildStringBOM({ a: 1e-200, b: 1e-200, span: 1e-200 }), /finite positive/i);
+});
+
+test('exact ruling length uses numerically stable scaling across magnitudes', () => {
+  const length = exactRulingLength('u', 1e-200, 1e-200, 1e200, 1e200);
+  assert.ok(Number.isFinite(length));
+  close(length, Math.SQRT2, 1e-12);
+});
+
 test('proof text explicitly covers both families and negative Gaussian curvature', () => {
   const proof = MATH_PROOF.join('\n');
   assert.match(proof, /fixed u/);

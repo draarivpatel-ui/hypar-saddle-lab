@@ -4,7 +4,13 @@
   function params(input) {
     const p = Object.assign({ a: 24, b: 27, span: 3, countU: 9, countV: 9 }, input || {});
     p.a = Number(p.a); p.b = Number(p.b); p.span = Number(p.span);
-    p.countU = Math.round(Number(p.countU)); p.countV = Math.round(Number(p.countV));
+    p.countU = Number(p.countU); p.countV = Number(p.countV);
+    ['a', 'b', 'span'].forEach(function (key) {
+      if (!Number.isFinite(p[key]) || p[key] <= 0) throw new RangeError(key + ' must be a positive finite number');
+    });
+    ['countU', 'countV'].forEach(function (key) {
+      if (!Number.isInteger(p[key]) || p[key] < 1 || p[key] > 200) throw new RangeError(key + ' must be an integer from 1 through 200');
+    });
     return p;
   }
 
@@ -26,13 +32,17 @@
   }
 
   function exactRulingLength(family, constant, halfRange, a, b) {
-    return halfRange * Math.sqrt(a * a + b * b + 4 * constant * constant);
+    return halfRange * Math.hypot(a, b, 2 * constant);
   }
 
   function constants(count, span) {
     const out = [];
     for (let i = 0; i < count; i += 1) out.push(-span + 2 * span * (i + 1) / (count + 1));
     return out;
+  }
+
+  function finitePoint(p) {
+    return Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z);
   }
 
   function buildStringBOM(input) {
@@ -44,6 +54,8 @@
         const start = rulingPoint(family, constant, -p.span, p.a, p.b);
         const end = rulingPoint(family, constant, p.span, p.a, p.b);
         const len = exactRulingLength(family, constant, p.span, p.a, p.b);
+        if (!finitePoint(start) || !finitePoint(end)) throw new RangeError('ruling coordinates must be finite for the supplied saddle parameters');
+        if (!Number.isFinite(len) || len <= 0) throw new RangeError('ruling lengths must be finite positive numbers for the supplied saddle parameters');
         rows.push({
           id: family.toUpperCase() + '-' + String(index + 1).padStart(2, '0'),
           family: family,
@@ -57,10 +69,13 @@
         });
       });
     });
+    const totalExact = rows.reduce(function (s, r) { return s + r.exactLength; }, 0);
+    const totalSuggested = rows.reduce(function (s, r) { return s + r.suggestedCutLength; }, 0);
+    if (!Number.isFinite(totalExact) || !Number.isFinite(totalSuggested)) throw new RangeError('total string lengths must be finite for the supplied saddle parameters');
     return {
       units: 'mm', params: p, rows: rows,
-      totalExactLength: rows.reduce(function (s, r) { return s + r.exactLength; }, 0),
-      totalSuggestedLength: rows.reduce(function (s, r) { return s + r.suggestedCutLength; }, 0)
+      totalExactLength: totalExact,
+      totalSuggestedLength: totalSuggested
     };
   }
 

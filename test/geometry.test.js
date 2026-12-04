@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildFrameModel, buildCradleModel, FABRICATION_LIMITS } from '../src/geometry/model.js';
-import { writeBinarySTL, parseBinarySTL } from '../src/geometry/mesh.js';
+import { uvToPoint, distance } from '../src/math/saddle.js';
+import { vec, writeBinarySTL, parseBinarySTL } from '../src/geometry/mesh.js';
 
 function assertWatertightPositive(report, label) {
   assert.equal(report.degenerate, 0, `${label} has degenerate triangles`);
@@ -39,6 +40,29 @@ test('indexed anchor notches exist on both ruling families and all four boundary
     assert.ok(Number.isFinite(anchor.position.y));
     assert.ok(Number.isFinite(anchor.position.z));
   }
+});
+
+test('anchor positions match the exact u/v boundary coordinate for every string id', () => {
+  const frame = buildFrameModel();
+  const { a, b, span } = frame.params;
+  for (const anchor of frame.anchors) {
+    const sign = anchor.boundary.includes('+') ? 1 : -1;
+    const expected = anchor.boundary.startsWith('v=')
+      ? uvToPoint(anchor.constant, sign * span, a, b)
+      : uvToPoint(sign * span, anchor.constant, a, b);
+    assert.ok(
+      distance(anchor.position, expected) < 1e-9,
+      `${anchor.id} on ${anchor.edge} is ${distance(anchor.position, expected)} mm away from its exact boundary coordinate`,
+    );
+  }
+});
+
+test('binary STL writer rejects coordinates outside the finite float32 range', () => {
+  const mesh = {
+    name: 'oversize',
+    triangles: [[vec(3.5e38, 0, 0), vec(3.5e38, 1, 0), vec(3.5e38, 0, 1)]],
+  };
+  assert.throws(() => writeBinarySTL(mesh), /float32/i);
 });
 
 test('cradle mesh is watertight, manifold, positive-volume, and respects FDM clearance', () => {

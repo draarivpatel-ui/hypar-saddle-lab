@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  function f(n, digits) { return Number(n).toFixed(digits == null ? 3 : digits); }
+  function f(n, digits) { if (!Number.isFinite(Number(n))) throw new RangeError('SVG coordinates must be finite'); return Number(n).toFixed(digits == null ? 3 : digits); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]; }); }
 
   function renderAssemblySvg(input) {
@@ -13,9 +13,13 @@
     const minY = Math.min.apply(null, all.map(function (p) { return p.y; }));
     const maxY = Math.max.apply(null, all.map(function (p) { return p.y; }));
     const margin = 18, panel = 168, drawingWidth = 620, drawingHeight = 620;
-    const scale = Math.min((drawingWidth - 2 * margin) / (maxX - minX), (drawingHeight - 2 * margin) / (maxY - minY));
+    const scale = Math.min((drawingWidth - 2 * margin) / Math.max(1e-9, maxX - minX), (drawingHeight - 2 * margin) / Math.max(1e-9, maxY - minY));
+    if (!Number.isFinite(scale) || scale <= 0) throw new RangeError('SVG projection scale must be finite and positive');
     function project(p) { return { x: margin + (p.x - minX) * scale, y: drawingHeight - margin - (p.y - minY) * scale }; }
-    const width = drawingWidth + panel, height = drawingHeight + 96;
+    const width = drawingWidth + panel;
+    const tableEndY = 54 + bom.rows.length * 10;
+    const noteY = Math.max(drawingHeight + 20, tableEndY + 32);
+    const height = Math.max(drawingHeight + 96, noteY + 34);
     const out = [];
     out.push('<?xml version="1.0" encoding="UTF-8"?>');
     out.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + f(width, 1) + 'mm" height="' + f(height, 1) + 'mm" viewBox="0 0 ' + f(width, 1) + ' ' + f(height, 1) + '">');
@@ -44,8 +48,8 @@
     });
     out.push('<text x="' + tableX + '" y="' + f(y + 8) + '" class="tiny">total exact: ' + f(bom.totalExactLength, 2) + ' mm</text>');
     out.push('<text x="' + tableX + '" y="' + f(y + 18) + '" class="tiny">total suggested: ' + f(bom.totalSuggestedLength, 2) + ' mm</text>');
-    out.push('<text x="18" y="' + (drawingHeight + 20) + '" class="label">Assembly sequence: install all red U-family strings first, then all blue V-family strings. Match labels to indexed frame valleys.</text>');
-    out.push('<text x="18" y="' + (drawingHeight + 32) + '" class="tiny">Generated deterministically from parameters only; no external resources or machine-specific paths.</text>');
+    out.push('<text x="18" y="' + f(noteY) + '" class="label">Assembly sequence: install all red U-family strings first, then all blue V-family strings. Match labels to indexed frame valleys.</text>');
+    out.push('<text x="18" y="' + f(noteY + 12) + '" class="tiny">Generated deterministically from parameters only; no external resources or machine-specific paths.</text>');
     out.push('</svg>');
     return out.join('\n') + '\n';
   }

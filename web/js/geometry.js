@@ -149,6 +149,7 @@
     mesh.triangles.forEach(function (tri) {
       const n = normal(tri[0], tri[1], tri[2]);
       [n.x, n.y, n.z, tri[0].x, tri[0].y, tri[0].z, tri[1].x, tri[1].y, tri[1].z, tri[2].x, tri[2].y, tri[2].z].forEach(function (value) {
+        if (!Number.isFinite(value) || Math.abs(value) > 3.4028234663852886e38) throw new RangeError('STL values must be finite and within the binary float32 range');
         view.setFloat32(offset, value, true); offset += 4;
       });
       view.setUint16(offset, 0, true); offset += 2;

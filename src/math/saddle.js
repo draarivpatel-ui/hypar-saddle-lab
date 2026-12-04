@@ -67,7 +67,7 @@ export function rulingPoint(family, constant, parameter, a, b) {
  */
 export function exactRulingLength(family, constant, halfRange, a, b) {
   if (family !== 'u' && family !== 'v') throw new RangeError('family must be u or v');
-  return halfRange * Math.sqrt(a * a + b * b + 4 * constant * constant);
+  return halfRange * Math.hypot(a, b, 2 * constant);
 }
 
 export function distance(p, q) {
@@ -95,6 +95,14 @@ export function evenlySpacedConstants(count, span) {
   return values;
 }
 
+function assertFinitePoint(point, label) {
+  for (const axis of ['x', 'y', 'z']) {
+    if (!Number.isFinite(point[axis])) {
+      throw new RangeError(`${label} must be finite for the supplied saddle parameters`);
+    }
+  }
+}
+
 export function buildStringBOM(params = {}) {
   const p = assertSaddleParams(params);
   const rows = [];
@@ -102,6 +110,11 @@ export function buildStringBOM(params = {}) {
     evenlySpacedConstants(count, p.span).forEach((constant, index) => {
       const endpoints = rulingEndpoints(family, constant, p.span, p.a, p.b);
       const exactLength = exactRulingLength(family, constant, p.span, p.a, p.b);
+      assertFinitePoint(endpoints.start, 'ruling start coordinate');
+      assertFinitePoint(endpoints.end, 'ruling end coordinate');
+      if (!Number.isFinite(exactLength) || exactLength <= 0) {
+        throw new RangeError('ruling lengths must be finite positive numbers for the supplied saddle parameters');
+      }
       rows.push({
         id: `${family.toUpperCase()}-${String(index + 1).padStart(2, '0')}`,
         family,
@@ -116,13 +129,18 @@ export function buildStringBOM(params = {}) {
       });
     });
   }
+  const totalExactLength = rows.reduce((sum, row) => sum + row.exactLength, 0);
+  const totalSuggestedLength = rows.reduce((sum, row) => sum + row.suggestedCutLength, 0);
+  if (!Number.isFinite(totalExactLength) || !Number.isFinite(totalSuggestedLength)) {
+    throw new RangeError('total string lengths must be finite for the supplied saddle parameters');
+  }
   return {
     units: 'mm',
     equation: 'z = x^2/a^2 - y^2/b^2',
     params: p,
     rows,
-    totalExactLength: rows.reduce((sum, row) => sum + row.exactLength, 0),
-    totalSuggestedLength: rows.reduce((sum, row) => sum + row.suggestedCutLength, 0),
+    totalExactLength,
+    totalSuggestedLength,
   };
 }
 
