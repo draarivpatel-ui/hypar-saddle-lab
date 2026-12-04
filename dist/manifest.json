@@ -1,0 +1,241 @@
+{
+  "name": "Parametric Hyperbolic Paraboloid String-Sculpture Lab",
+  "generatedDeterministically": true,
+  "units": "mm",
+  "equation": "z = x^2/a^2 - y^2/b^2",
+  "params": {
+    "a": 24,
+    "b": 27,
+    "span": 3,
+    "countU": 9,
+    "countV": 9
+  },
+  "files": {
+    "frameStl": "hypar-frame.stl",
+    "cradleStl": "hypar-display-cradle.stl",
+    "svgTemplate": "assembly-string-template.svg",
+    "stringBom": "string-bom.json"
+  },
+  "frame": {
+    "triangles": 560,
+    "signedVolume": 9677.520000000046,
+    "watertight": true,
+    "positiveVolume": true,
+    "constraints": {
+      "minStructuralWall": 3,
+      "structuralWallOk": true,
+      "bedX": 149,
+      "bedY": 167,
+      "bedFitOk": true,
+      "bounds": {
+        "min": {
+          "x": -74.5,
+          "y": -83.5,
+          "z": -11.713052382876704
+        },
+        "max": {
+          "x": 74.5,
+          "y": 83.5,
+          "z": 11.573782956388467
+        },
+        "size": {
+          "x": 149,
+          "y": 167,
+          "z": 23.28683533926517
+        }
+      }
+    },
+    "anchorCount": 36
+  },
+  "cradle": {
+    "triangles": 252,
+    "signedVolume": 116971.04000000001,
+    "watertight": true,
+    "positiveVolume": true,
+    "constraints": {
+      "clearancePerSide": 0.4,
+      "clearanceOk": true,
+      "minStructuralWall": 2.4,
+      "structuralWallOk": true,
+      "bedX": 159.3,
+      "bedY": 177.3,
+      "bedFitOk": true,
+      "bounds": {
+        "min": {
+          "x": -79.65,
+          "y": -88.65,
+          "z": 0
+        },
+        "max": {
+          "x": 79.65,
+          "y": 88.65,
+          "z": 38.3
+        },
+        "size": {
+          "x": 159.3,
+          "y": 177.3,
+          "z": 38.3
+        }
+      }
+    },
+    "pocketCount": 4
+  },
+  "curvature": {
+    "center": {
+      "gaussian": -0.000009525986892242035,
+      "mean": 0.0003643689986282579,
+      "fx": 0,
+      "fy": 0,
+      "fxx": 0.003472222222222222,
+      "fyy": -0.0027434842249657062,
+      "fxy": 0,
+      "denominator": 1
+    },
+    "minGaussian": -0.000009525986892242035,
+    "maxGaussian": -0.000008438244444338965,
+    "samples": [
+      {
+        "u": -3,
+        "v": -3,
+        "x": -72,
+        "y": 0,
+        "z": 9,
+        "gaussian": -0.000008438244444338965,
+        "mean": 0.000254414841077409,
+        "fx": -0.25,
+        "fy": 0,
+        "fxx": 0.003472222222222222,
+        "fyy": -0.0027434842249657062,
+        "fxy": 0,
+        "denominator": 1.0625
+      },
+      {
+        "u": -3,
+        "v": 0,
+        "x": -36,
+        "y": -40.5,
+        "z": 0,
+        "gaussian": -0.000009014642843547949,
+        "mean": 0.00034959911777634415,
+        "fx": -0.125,
+        "fy": 0.1111111111111111,
+        "fxx": 0.003472222222222222,
+        "fyy": -0.0027434842249657062,
+        "fxy": 0,
+        "denominator": 1.0279706790123457
+      },
+      {
+        "u": -3,
+        "v": 3,
+        "x": 0,
+        "y": -81,
+        "z": -9,
+        "gaussian": -0.000008650519031141868,
+        "mean": 0.0004187076851279208,
+        "fx": 0,
+        "fy": 0.2222222222222222,
+        "fxx": 0.003472222222222222,
+        "fyy": -0.0027434842249657062,
+        "fxy": 0,
+        "denominator": 1.0493827160493827
+      },
+      {
+        "u": 0,
+        "v": -3,
+        "x": -36,
+        "y": 40.5,
+        "z": 0,
+        "gaussian": -0.000009014642843547949,
+        "mean": 0.00034959911777634415,
+        "fx": -0.125,
+        "fy": -0.1111111111111111,
+        "fxx": 0.003472222222222222,
+        "fyy": -0.0027434842249657062,
+        "fxy": 0,
+        "denominator": 1.0279706790123457
+      },
+      {
+        "u": 0,
+        "v": 0,
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "gaussian": -0.000009525986892242035,
+        "mean": 0.0003643689986282579,
+        "fx": 0,
+        "fy": 0,
+        "fxx": 0.003472222222222222,
+        "fyy": -0.0027434842249657062,
+        "fxy": 0,
+        "denominator": 1
+      },
+      {
+        "u": 0,
+        "v": 3,
+        "x": 36,
+        "y": -40.5,
+        "z": 0,
+        "gaussian": -0.000009014642843547949,
+        "mean": 0.00034959911777634415,
+        "fx": 0.125,
+        "fy": 0.1111111111111111,
+        "fxx": 0.003472222222222222,
+        "fyy": -0.0027434842249657062,
+        "fxy": 0,
+        "denominator": 1.0279706790123457
+      },
+      {
+        "u": 3,
+        "v": -3,
+        "x": 0,
+        "y": 81,
+        "z": -9,
+        "gaussian": -0.000008650519031141868,
+        "mean": 0.0004187076851279208,
+        "fx": 0,
+        "fy": -0.2222222222222222,
+        "fxx": 0.003472222222222222,
+        "fyy": -0.0027434842249657062,
+        "fxy": 0,
+        "denominator": 1.0493827160493827
+      },
+      {
+        "u": 3,
+        "v": 0,
+        "x": 36,
+        "y": 40.5,
+        "z": 0,
+        "gaussian": -0.000009014642843547949,
+        "mean": 0.00034959911777634415,
+        "fx": 0.125,
+        "fy": -0.1111111111111111,
+        "fxx": 0.003472222222222222,
+        "fyy": -0.0027434842249657062,
+        "fxy": 0,
+        "denominator": 1.0279706790123457
+      },
+      {
+        "u": 3,
+        "v": 3,
+        "x": 72,
+        "y": 0,
+        "z": 9,
+        "gaussian": -0.000008438244444338965,
+        "mean": 0.000254414841077409,
+        "fx": 0.25,
+        "fy": 0,
+        "fxx": 0.003472222222222222,
+        "fyy": -0.0027434842249657062,
+        "fxy": 0,
+        "denominator": 1.0625
+      }
+    ]
+  },
+  "proof": [
+    "Define u=x/a+y/b and v=x/a-y/b. Then x=a(u+v)/2, y=b(u-v)/2, and x^2/a^2-y^2/b^2=(u+v)^2/4-(u-v)^2/4=uv.",
+    "For fixed u=c, R(v)=(a(c+v)/2,b(c-v)/2,cv). Its derivative dR/dv=(a/2,-b/2,c) is constant, so the curve is a straight line; substitution gives z=cv=x^2/a^2-y^2/b^2 for every v.",
+    "For fixed v=d, R(u)=(a(u+d)/2,b(u-d)/2,ud). Its derivative dR/du=(a/2,b/2,d) is constant, so this second family is also straight and lies on the same saddle.",
+    "The graph derivatives are fx=2x/a^2, fy=-2y/b^2, fxx=2/a^2, fyy=-2/b^2, fxy=0. Hence K=(fxx*fyy-fxy^2)/(1+fx^2+fy^2)^2=-4/(a^2*b^2*(1+4x^2/a^4+4y^2/b^4)^2)<0 everywhere.",
+    "Mean curvature is H=((1+fy^2)fxx-2fxfyfxy+(1+fx^2)fyy)/(2(1+fx^2+fy^2)^(3/2)); at the origin H=1/a^2-1/b^2."
+  ]
+}

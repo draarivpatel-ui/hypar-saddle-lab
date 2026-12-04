@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="788.0mm" height="716.0mm" viewBox="0 0 788.0 716.0">
+<rect width="100%" height="100%" fill="#fffaf0"/>
+<style>text{font-family:Verdana,Arial,sans-serif;fill:#182026}.tiny{font-size:4px}.label{font-size:6px}.title{font-size:12px;font-weight:bold}.u{stroke:#c43d32}.v{stroke:#2166ac}.boundary{stroke:#20242a;stroke-width:2.6;fill:none}.center{stroke:#777;stroke-width:.35;stroke-dasharray:2 2}</style>
+<text x="18" y="13" class="title">Hyperbolic paraboloid string template</text>
+<text x="18" y="21" class="label">z = x²/a² − y²/b²; a=24.000, b=27.000, span=3.000; units: mm</text>
+<polygon points="18.000,310.000 277.556,18.000 537.111,310.000 277.556,602.000" class="boundary"/>
+<line x1="18" y1="310.000" x2="602" y2="310.000" class="center"/>
+<line x1="277.556" y1="18" x2="277.556" y2="602" class="center"/>
+<line x1="43.956" y1="280.800" x2="303.511" y2="572.800" class="u" stroke-width="0.42"/>
+<line x1="69.911" y1="251.600" x2="329.467" y2="543.600" class="u" stroke-width="0.42"/>
+<line x1="95.867" y1="222.400" x2="355.422" y2="514.400" class="u" stroke-width="0.42"/>
+<line x1="121.822" y1="193.200" x2="381.378" y2="485.200" class="u" stroke-width="0.42"/>
+<line x1="147.778" y1="164.000" x2="407.333" y2="456.000" class="u" stroke-width="0.42"/>
+<line x1="173.733" y1="134.800" x2="433.289" y2="426.800" class="u" stroke-width="0.42"/>
+<line x1="199.689" y1="105.600" x2="459.244" y2="397.600" class="u" stroke-width="0.42"/>
+<line x1="225.644" y1="76.400" x2="485.200" y2="368.400" class="u" stroke-width="0.42"/>
+<line x1="251.600" y1="47.200" x2="511.156" y2="339.200" class="u" stroke-width="0.42"/>
+<line x1="43.956" y1="339.200" x2="303.511" y2="47.200" class="v" stroke-width="0.42"/>
+<line x1="69.911" y1="368.400" x2="329.467" y2="76.400" class="v" stroke-width="0.42"/>
+<line x1="95.867" y1="397.600" x2="355.422" y2="105.600" class="v" stroke-width="0.42"/>
+<line x1="121.822" y1="426.800" x2="381.378" y2="134.800" class="v" stroke-width="0.42"/>
+<line x1="147.778" y1="456.000" x2="407.333" y2="164.000" class="v" stroke-width="0.42"/>
+<line x1="173.733" y1="485.200" x2="433.289" y2="193.200" class="v" stroke-width="0.42"/>
+<line x1="199.689" y1="514.400" x2="459.244" y2="222.400" class="v" stroke-width="0.42"/>
+<line x1="225.644" y1="543.600" x2="485.200" y2="251.600" class="v" stroke-width="0.42"/>
+<line x1="251.600" y1="572.800" x2="511.156" y2="280.800" class="v" stroke-width="0.42"/>
+<text x="45.956" y="278.800" class="tiny">U-01</text>
+<circle cx="43.956" cy="280.800" r="1.15" fill="#c43d32"/>
+<text x="71.911" y="249.600" class="tiny">U-02</text>
+<circle cx="69.911" cy="251.600" r="1.15" fill="#c43d32"/>
+<text x="97.867" y="220.400" class="tiny">U-03</text>
+<circle cx="95.867" cy="222.400" r="1.15" fill="#c43d32"/>
+<text x="123.822" y="191.200" class="tiny">U-04</text>
+<circle cx="121.822" cy="193.200" r="1.15" fill="#c43d32"/>
+<text x="149.778" y="162.000" class="tiny">U-05</text>
+<circle cx="147.778" cy="164.000" r="1.15" fill="#c43d32"/>
+<text x="175.733" y="132.800" class="tiny">U-06</text>
+<circle cx="173.733" cy="134.800" r="1.15" fill="#c43d32"/>
+<text x="201.689" y="103.600" class="tiny">U-07</text>
+<circle cx="199.689" cy="105.600" r="1.15" fill="#c43d32"/>
+<text x="227.644" y="74.400" class="tiny">U-08</text>
+<circle cx="225.644" cy="76.400" r="1.15" fill="#c43d32"/>
+<text x="253.600" y="45.200" class="tiny">U-09</text>
+<circle cx="251.600" cy="47.200" r="1.15" fill="#c43d32"/>
+<text x="31.956" y="345.200" class="tiny">V-01</text>
+<circle cx="43.956" cy="339.200" r="1.15" fill="#2166ac"/>
+<text x="57.911" y="374.400" class="tiny">V-02</text>
+<circle cx="69.911" cy="368.400" r="1.15" fill="#2166ac"/>
+<text x="83.867" y="403.600" class="tiny">V-03</text>
+<circle cx="95.867" cy="397.600" r="1.15" fill="#2166ac"/>
+<text x="109.822" y="432.800" class="tiny">V-04</text>
+<circle cx="121.822" cy="426.800" r="1.15" fill="#2166ac"/>
+<text x="135.778" y="462.000" class="tiny">V-05</text>
+<circle cx="147.778" cy="456.000" r="1.15" fill="#2166ac"/>
+<text x="161.733" y="491.200" class="tiny">V-06</text>
+<circle cx="173.733" cy="485.200" r="1.15" fill="#2166ac"/>
+<text x="187.689" y="520.400" class="tiny">V-07</text>
+<circle cx="199.689" cy="514.400" r="1.15" fill="#2166ac"/>
+<text x="213.644" y="549.600" class="tiny">V-08</text>
+<circle cx="225.644" cy="543.600" r="1.15" fill="#2166ac"/>
+<text x="239.600" y="578.800" class="tiny">V-09</text>
+<circle cx="251.600" cy="572.800" r="1.15" fill="#2166ac"/>
+<text x="628" y="32" class="label" font-weight="bold">Exact string BOM</text>
+<text x="628" y="42" class="tiny">cut = geometry length + 20 mm allowance</text>
+<text x="628" y="54.000" class="tiny">U-01  L=109.33 mm  cut=129.33 mm</text>
+<text x="628" y="64.000" class="tiny">U-02  L=108.91 mm  cut=128.91 mm</text>
+<text x="628" y="74.000" class="tiny">U-03  L=108.61 mm  cut=128.61 mm</text>
+<text x="628" y="84.000" class="tiny">U-04  L=108.43 mm  cut=128.43 mm</text>
+<text x="628" y="94.000" class="tiny">U-05  L=108.37 mm  cut=128.37 mm</text>
+<text x="628" y="104.000" class="tiny">U-06  L=108.43 mm  cut=128.43 mm</text>
+<text x="628" y="114.000" class="tiny">U-07  L=108.61 mm  cut=128.61 mm</text>
+<text x="628" y="124.000" class="tiny">U-08  L=108.91 mm  cut=128.91 mm</text>
+<text x="628" y="134.000" class="tiny">U-09  L=109.33 mm  cut=129.33 mm</text>
+<text x="628" y="144.000" class="tiny">V-01  L=109.33 mm  cut=129.33 mm</text>
+<text x="628" y="154.000" class="tiny">V-02  L=108.91 mm  cut=128.91 mm</text>
+<text x="628" y="164.000" class="tiny">V-03  L=108.61 mm  cut=128.61 mm</text>
+<text x="628" y="174.000" class="tiny">V-04  L=108.43 mm  cut=128.43 mm</text>
+<text x="628" y="184.000" class="tiny">V-05  L=108.37 mm  cut=128.37 mm</text>
+<text x="628" y="194.000" class="tiny">V-06  L=108.43 mm  cut=128.43 mm</text>
+<text x="628" y="204.000" class="tiny">V-07  L=108.61 mm  cut=128.61 mm</text>
+<text x="628" y="214.000" class="tiny">V-08  L=108.91 mm  cut=128.91 mm</text>
+<text x="628" y="224.000" class="tiny">V-09  L=109.33 mm  cut=129.33 mm</text>
+<text x="628" y="242.000" class="tiny">total exact: 1957.89 mm</text>
+<text x="628" y="252.000" class="tiny">total suggested: 2317.89 mm</text>
+<text x="18" y="640" class="label">Assembly sequence: install all red U-family strings first, then all blue V-family strings. Match each label to the same indexed valley on the frame edge.</text>
+<text x="18" y="652" class="tiny">This template is generated deterministically from parameters only; it contains no external resources or machine-specific paths.</text>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "name": "hypar-saddle-lab",
+  "version": "1.0.0",
+  "description": "Zero-dependency parametric hyperbolic paraboloid string-sculpture lab",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node src/cli.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
