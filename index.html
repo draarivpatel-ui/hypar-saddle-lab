@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="web/">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Interactive offline hyperbolic-paraboloid studio and printable CAD kit for doubly ruled string frames, cradle geometry, and exact string lengths.">
+  <meta property="og:title" content="Hypar Saddle Lab - String Sculpture CAD Kit">
+  <meta property="og:description" content="Interactive offline hyperbolic-paraboloid studio and printable CAD kit for doubly ruled string frames, cradle geometry, and exact string lengths.">
+  <meta property="og:url" content="https://aariv.xyz/hypar-saddle-lab/">
+  <meta property="og:image" content="https://aariv.xyz/hypar-saddle-lab/docs/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://aariv.xyz/hypar-saddle-lab/docs/og-preview.png">
+  <title>Hyperbolic Paraboloid String-Sculpture Lab</title>
+  <link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Doubly-Ruled Saddle String-Sculpture Lab</h1>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls" aria-labelledby="controls-title">
+      <h2 id="controls-title">Parameters</h2>
+      <div class="field">
+        <label for="a">a — x curvature scale</label><output id="aValue" for="a">24.0</output>
+        <input id="a" type="range" min="14" max="36" step="0.5" value="24">
+      </div>
+      <div class="field">
+        <label for="b">b — y curvature scale</label><output id="bValue" for="b">27.0</output>
+        <input id="b" type="range" min="14" max="36" step="0.5" value="27">
+      </div>
+      <div class="field">
+        <label for="span">span — half-range in u/v</label><output id="spanValue" for="span">3.00</output>
+        <input id="span" type="range" min="1.8" max="3.4" step="0.05" value="3">
+      </div>
+      <div class="field">
+        <label for="count">strings per family</label><output id="countValue" for="count">9</output>
+        <input id="count" type="range" min="3" max="21" step="1" value="9">
+      </div>
+
+      <div class="toggles" aria-label="Display toggles">
+        <label><input id="showU" type="checkbox" checked> U rulings</label>
+        <label><input id="showV" type="checkbox" checked> V rulings</label>
+        <label><input id="showSurface" type="checkbox" checked> Surface</label>
+        <label><input id="showLabels" type="checkbox" checked> Labels</label>
+      </div>
+
+      <button id="resetView" type="button">Reset view</button>
+
+      <h2>Export</h2>
+      <div class="export-grid">
+        <button id="exportFrame" type="button">Frame STL</button>
+        <button id="exportCradle" type="button">Cradle STL</button>
+        <button id="exportSvg" type="button">SVG template</button>
+        <button id="exportBom" type="button">JSON BOM</button>
+      </div>
+      <p class="note">STL exports are binary, mm-unit, parametric files generated entirely in this page.</p>
+    </section>
+
+    <section class="viewport-card" aria-label="Interactive three-dimensional saddle viewport">
+      <div class="canvas-shell">
+        <canvas id="studioCanvas" tabindex="0" role="application" aria-describedby="canvasInstructions" aria-label="Interactive rotatable doubly ruled hyperbolic paraboloid rendering"></canvas>
+        <div class="view-pad" aria-label="Viewport controls">
+          <button type="button" data-view="left" aria-label="Rotate left">←</button>
+          <button type="button" data-view="up" aria-label="Tilt up">↑</button>
+          <button type="button" data-view="right" aria-label="Rotate right">→</button>
+          <button type="button" data-view="down" aria-label="Tilt down">↓</button>
+          <button type="button" data-view="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" data-view="zoom-out" aria-label="Zoom out">−</button>
+        </div>
+      </div>
+      <p class="hint" id="canvasInstructions">Drag horizontally to rotate. Scroll or use the view buttons. Keyboard users can focus the canvas, rotate with arrow keys, and zoom with + or −. Red is the fixed-u family; blue is the fixed-v family.</p>
+    </section>
+
+    <aside class="panel metrics" aria-labelledby="metrics-title">
+      <h2 id="metrics-title">Differential geometry</h2>
+      <dl>
+        <dt>Gaussian curvature K(0,0)</dt><dd id="kCenter">—</dd>
+        <dt>Mean curvature H(0,0)</dt><dd id="hCenter">—</dd>
+        <dt>Exact string total</dt><dd id="stringTotal">—</dd>
+        <dt>Approximate frame footprint</dt><dd id="bedFit">—</dd>
+      </dl>
+      <h2>Exact ruled-surface proof</h2>
+      <p id="proof" class="proof"></p>
+      <p class="note">K is negative everywhere on this saddle. Values are computed analytically from the graph derivatives, not mesh approximations.</p>
+    </aside>
+
+    <section class="panel bom-panel" aria-labelledby="bom-title">
+      <h2 id="bom-title">String-length bill of materials</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Family</th><th>Exact mm</th><th>Suggested cut mm</th></tr></thead>
+        <tbody id="bomBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <span id="statusLine">Loading offline studio…</span>
+  </footer>
+
+  <script src="js/saddle-math.js"></script>
+  <script src="js/geometry.js"></script>
+  <script src="js/svg-export.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
