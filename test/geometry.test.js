@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { buildFrameModel, buildCradleModel, FABRICATION_LIMITS } from '../src/geometry/model.js';
+import { buildFrameModel, buildCradleModel, buildPrintKit, FABRICATION_LIMITS } from '../src/geometry/model.js';
 import { uvToPoint, distance } from '../src/math/saddle.js';
 import { vec, writeBinarySTL, parseBinarySTL } from '../src/geometry/mesh.js';
 
@@ -75,8 +75,11 @@ test('cradle mesh is watertight, manifold, positive-volume, and respects FDM cle
   assert.equal(cradle.constraints.bedFitOk, true);
   assert.ok(cradle.constraints.bedX <= 180);
   assert.ok(cradle.constraints.bedY <= 180);
-  assert.equal(cradle.pockets.length, 4);
-  for (const pocket of cradle.pockets) assert.ok(Math.abs(pocket.pocketWidth - 5.8) < 1e-9);
+  assert.equal(cradle.seats.length, 4);
+  for (const seat of cradle.seats) {
+    assert.equal(seat.clearance, 0.4);
+    assert.equal(seat.wallThickness, 2.4);
+  }
 });
 
 test('binary STL writer emits exact byte counts and parser recovers watertight topology', () => {
@@ -117,4 +120,29 @@ test('mesh bounds stay within print bed for exported artifacts', () => {
     assert.ok(parsed.report.bounds.size.x <= 180, `${name} x size ${parsed.report.bounds.size.x}`);
     assert.ok(parsed.report.bounds.size.y <= 180, `${name} y size ${parsed.report.bounds.size.y}`);
   }
+});
+
+
+test('fused print meshes are single-shell, bedded, self-intersection-free, and support-free', () => {
+  for (const model of [buildFrameModel(), buildCradleModel()]) {
+    assert.equal(model.print.shells, 1, model.kind);
+    assert.equal(model.print.boundaryEdges, 0, model.kind);
+    assert.equal(model.print.nonManifoldEdges, 0, model.kind);
+    assert.equal(model.print.degenerateTriangles, 0, model.kind);
+    assert.equal(model.print.duplicateTriangles, 0, model.kind);
+    assert.equal(model.print.zmin, 0, model.kind);
+    assert.ok(model.print.bedContactArea > 0, model.kind);
+    assert.equal(model.print.overhang45Area, 0, model.kind);
+    assert.ok(model.print.signedVolume > 0, model.kind);
+  }
+});
+
+test('frame and cradle have certified positive-volume clearance in the seated pose and insertion sweep', () => {
+  const kit = buildPrintKit();
+  assert.equal(kit.assembly.ok, true);
+  assert.equal(kit.assembly.intersects, false);
+  assert.equal(kit.assembly.intersectionVolume, 0);
+  assert.ok(kit.assembly.seatedClearance >= FABRICATION_LIMITS.minFdmClearance);
+  assert.ok(kit.assembly.insertionClearanceLowerBound >= FABRICATION_LIMITS.minFdmClearance);
+  assert.equal(kit.assembly.insertionClearanceCertified, true);
 });

@@ -8,7 +8,7 @@
 
 ## Draft summary
 
-A hyperbolic paraboloid is one of the most surprising surfaces in mathematics: although it curves downward in one direction and upward in another, it can be woven entirely from straight lines. This project turns that classical saddle surface into a parametric string-sculpture system. A small local program generates a printable indexed frame, a snap-fit tabletop display cradle, exact string lengths, and a cutting template. An offline browser studio lets readers rotate the surface, toggle the two ruling families, tune the curvature, and inspect negative Gaussian curvature before exporting new CAD files.
+A hyperbolic paraboloid is one of the most surprising surfaces in mathematics: although it curves downward in one direction and upward in another, it can be woven entirely from straight lines. This project turns that classical saddle surface into a parametric string-sculpture system. A small local program generates a printable indexed frame, a clearance-fit tabletop display cradle, exact string lengths, and a cutting template. An offline browser studio lets readers rotate the surface, toggle the two ruling families, tune the curvature, and inspect negative Gaussian curvature before exporting new CAD files.
 
 The project is built around one equation:
 
@@ -45,16 +45,16 @@ For the digital mathematics-and-CAD version:
 
 - Computer capable of running a modern browser
 - Node.js 20 or newer
-- Optional OpenSCAD for inspecting the companion parametric source
+- Optional OpenSCAD for inspecting the saddle-and-rulings visualizer
 - No npm packages or external libraries
 
 For a reader who chooses to attempt a physical build after independent prototyping:
 
 - FDM printer with at least a 180 × 180 mm bed
-- Filament appropriate for small snap-fit features
+- Filament appropriate for small locating features
 - String, cord, or monofilament selected by the builder
 - Cutting tool, measuring ruler, and printer-appropriate safety equipment
-- Optional adhesive only if the builder's tuned snap fit requires it
+- Optional adhesive only if the builder's tuned clearance fit requires it
 
 Do not state that these supplies have already been used in this draft.
 
@@ -172,11 +172,11 @@ The generator writes:
 - `string-bom.json` — endpoints and exact lengths
 - `manifest.json` — validation report and parameters
 
-The frame boundary is a skew quadrilateral in three-dimensional space. Small inward teeth form indexed valleys. The valleys are the string-anchor notches; labels in the SVG template match the generated BOM identifiers.
+The frame boundary is a skew quadrilateral in three-dimensional space. Small inward indexing fins form valleys. The valleys are the string-anchor notches; labels in the SVG template match the generated BOM identifiers.
 
 Suggested figure caption:
 
-> CAD render of the generated frame. The visible teeth and valleys are digital geometry. This render does not depict a completed print.
+> CAD render of the generated frame. The visible fins and valleys are digital geometry. This render does not depict a completed print.
 
 ## Step 4 — Understand the exact string-length table
 
@@ -218,10 +218,13 @@ The default computational model checks:
 
 - frame footprint no larger than 180 × 180 mm;
 - cradle footprint no larger than 180 × 180 mm;
-- structural features at or above the 2.4 mm design target;
-- cradle snap clearance of 0.40 mm per side, above the 0.35 mm minimum target;
-- watertight edge-manifold STL topology;
+- nominal structural design dimensions at or above the 2.4 mm design target (sharp intentional keel edges are not a measured minimum wall thickness);
+- cradle locating clearance of 0.40 mm per side in the seated pose, above the 0.35 mm minimum target;
+- single-shell watertight edge-manifold STL topology;
 - positive signed volume;
+- zmin exactly 0 mm with planar bed contact;
+- zero elevated downward area steeper than 45°;
+- zero nonadjacent intersecting triangle pairs;
 - deterministic regeneration.
 
 These are design-rule checks. They are not printer-specific guarantees. Real FDM results depend on printer calibration, filament, orientation, cooling, support strategy, nozzle diameter, and slicer behavior.
@@ -238,8 +241,8 @@ If a reader later produces physical parts, the intended assembly concept is:
 2. Identify the four boundary edges and the two label families.
 3. Install the fixed-`u` strings first, matching each BOM label to the same indexed valleys at opposite edges.
 4. Install the fixed-`v` strings second.
-5. Keep tension even and avoid crushing the indexing teeth.
-6. Seat the frame corners into the cradle pockets only after verifying the actual printed fit.
+5. Keep tension even and avoid crushing the indexing fins.
+6. Seat the frame corners into the open cradle collars only after verifying the actual printed fit.
 7. Record any sanding, resizing, reprinting, adhesive, or design changes honestly.
 
 Do not present this sequence as completed work unless it has actually been performed and documented.
@@ -259,9 +262,9 @@ The tests verify that:
 - Gaussian curvature is negative and matches the exact formula;
 - mean curvature matches the exact graph formula;
 - closed-form string lengths equal Euclidean endpoint lengths;
-- frame and cradle meshes are watertight and edge-manifold;
+- frame and cradle meshes are single-shell, watertight, edge-manifold, bedded printable solids;
 - volumes are positive;
-- wall, clearance, and bed limits are satisfied for the default model;
+- nominal wall, clearance, bed, overhang, and assembly-interference design limits are satisfied for the default model;
 - binary STL files have exact byte counts and valid topology;
 - SVG output is deterministic and self-contained.
 

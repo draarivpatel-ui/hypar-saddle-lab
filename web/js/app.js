@@ -51,8 +51,8 @@
     $('hCenter').textContent = center.mean.toExponential(6) + ' mm⁻¹';
     $('stringTotal').textContent = bom.totalExactLength.toFixed(2) + ' mm exact / ' + bom.totalSuggestedLength.toFixed(2) + ' mm with allowance';
 
-    const frameX = 2 * p.a * p.span + 5;
-    const frameY = 2 * p.b * p.span + 5;
+    const frameX = 2 * p.a * p.span + 2 * window.HyparCAD.FRAME_DEFAULTS.blockOutward;
+    const frameY = 2 * p.b * p.span + 2 * window.HyparCAD.FRAME_DEFAULTS.blockOutward;
     const fits = frameX <= 180 && frameY <= 180;
     $('bedFit').textContent = frameX.toFixed(1) + ' × ' + frameY.toFixed(1) + ' mm ' + (fits ? '(fits 180 × 180)' : '(does not fit 180 × 180)');
     $('bedFit').className = fits ? 'ok' : 'bad';
@@ -85,16 +85,19 @@
       else if (action === 'zoom-out') renderer.set({ zoom: Math.max(0.45, state.zoom * 0.9) });
     });
   });
-  $('exportFrame').addEventListener('click', function () {
+  function exportCad(kind) {
     const p = currentParams();
-    const mesh = window.HyparGeometry.frameMesh(p);
-    download('hypar-frame-a' + p.a + '-b' + p.b + '-s' + p.span + '.stl', window.HyparGeometry.writeBinarySTL(mesh));
-  });
-  $('exportCradle').addEventListener('click', function () {
-    const p = currentParams();
-    const mesh = window.HyparGeometry.cradleMesh(p);
-    download('hypar-display-cradle-a' + p.a + '-b' + p.b + '-s' + p.span + '.stl', window.HyparGeometry.writeBinarySTL(mesh));
-  });
+    try {
+      $('statusLine').textContent = 'Generating exact fused ' + kind + ' geometry…';
+      const mesh = kind === 'frame' ? window.HyparGeometry.frameMesh(p) : window.HyparGeometry.cradleMesh(p);
+      download((kind === 'frame' ? 'hypar-frame-a' : 'hypar-display-cradle-a') + p.a + '-b' + p.b + '-s' + p.span + '.stl', window.HyparGeometry.writeBinarySTL(mesh));
+      $('statusLine').textContent = 'Generated exact fused ' + kind + ' STL offline.';
+    } catch (error) {
+      $('statusLine').textContent = 'CAD export rejected: ' + error.message;
+    }
+  }
+  $('exportFrame').addEventListener('click', function () { exportCad('frame'); });
+  $('exportCradle').addEventListener('click', function () { exportCad('cradle'); });
   $('exportSvg').addEventListener('click', function () {
     download('hypar-assembly-template.svg', window.HyparSvg.renderAssemblySvg(currentParams()), 'image/svg+xml');
   });

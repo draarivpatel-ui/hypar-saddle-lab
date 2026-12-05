@@ -56,12 +56,12 @@
         <button id="exportSvg" type="button">SVG template</button>
         <button id="exportBom" type="button">JSON BOM</button>
       </div>
-      <p class="note">STL exports are binary, mm-unit, parametric files generated entirely in this page.</p>
+      <p class="note">STL exports are binary, mm-unit, fused single-solid print files generated entirely in this page. Invalid parameter combinations report an error instead of exporting bad geometry.</p>
     </section>
 
     <section class="viewport-card" aria-label="Interactive three-dimensional saddle viewport">
       <div class="canvas-shell">
-        <canvas id="studioCanvas" tabindex="0" role="application" aria-describedby="canvasInstructions" aria-label="Interactive rotatable doubly ruled hyperbolic paraboloid rendering"></canvas>
+        <canvas id="studioCanvas" tabindex="0" role="application" aria-describedby="canvasInstructions" aria-label="Interactive rotatable doubly ruled hyperbolic paraboloid mathematical surface and string rendering"></canvas>
         <div class="view-pad" aria-label="Viewport controls">
           <button type="button" data-view="left" aria-label="Rotate left">←</button>
           <button type="button" data-view="up" aria-label="Tilt up">↑</button>
@@ -71,7 +71,7 @@
           <button type="button" data-view="zoom-out" aria-label="Zoom out">−</button>
         </div>
       </div>
-      <p class="hint" id="canvasInstructions">Drag horizontally to rotate. Scroll or use the view buttons. Keyboard users can focus the canvas, rotate with arrow keys, and zoom with + or −. Red is the fixed-u family; blue is the fixed-v family.</p>
+      <p class="hint" id="canvasInstructions">Drag horizontally to rotate. Scroll or use the view buttons. Keyboard users can focus the canvas, rotate with arrow keys, and zoom with + or −. Red is the fixed-u family; blue is the fixed-v family. The canvas previews the exact mathematical saddle and strings; the export buttons generate the fused printable solids.</p>
     </section>
 
     <aside class="panel metrics" aria-labelledby="metrics-title">
@@ -100,7 +100,7 @@
     <span id="statusLine">Loading offline studio…</span>
   </footer>
 
-  <script src="js/saddle-math.js"></script>
+  <script src="js/cad-bundle.js"></script>
   <script src="js/geometry.js"></script>
   <script src="js/svg-export.js"></script>
   <script src="js/renderer.js"></script>

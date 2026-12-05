@@ -51,14 +51,21 @@ test('CLI kit generation writes all required deterministic artifacts', (t) => {
   assert.equal(manifest.cradle.watertight, true);
   assert.equal(manifest.frame.positiveVolume, true);
   assert.equal(manifest.cradle.positiveVolume, true);
+  assert.equal(manifest.frame.print.shells, 1);
+  assert.equal(manifest.cradle.print.shells, 1);
+  assert.equal(manifest.frame.print.overhang45Area, 0);
+  assert.equal(manifest.cradle.print.overhang45Area, 0);
+  assert.equal(manifest.assembly.ok, true);
   assert.equal(manifest.generatedDeterministically, true);
 });
 
-test('OpenSCAD companion is parametric and library-free', () => {
+test('OpenSCAD companion is an honest parametric math visualizer', () => {
   const scad = readFileSync(join(process.cwd(), 'openscad', 'hypar_frame.scad'), 'utf8');
-  assert.match(scad, /part = "frame"/);
+  assert.match(scad, /part = "surface"/);
+  assert.match(scad, /printable fused frame and cradle solids are generated/);
   assert.match(scad, /count_u/);
   assert.match(scad, /count_v/);
+  assert.doesNotMatch(scad, /snap|pocket|cheek/i);
   assert.match(scad, /z=uv/);
   assert.doesNotMatch(scad, /^\s*(use|include)\s*</m);
 });
@@ -67,7 +74,7 @@ test('web studio is offline-only and uses no external runtime resources', () => 
   const html = readFileSync(join(process.cwd(), 'web', 'index.html'), 'utf8');
   assert.doesNotMatch(html, /https?:\/\//i);
   assert.doesNotMatch(html, /(?:src|href)=["']https?:\/\//i);
-  for (const file of ['js/saddle-math.js', 'js/geometry.js', 'js/svg-export.js', 'js/renderer.js', 'js/app.js', 'css/studio.css']) {
+  for (const file of ['js/cad-bundle.js', 'js/geometry.js', 'js/svg-export.js', 'js/renderer.js', 'js/app.js', 'css/studio.css']) {
     assert.ok(html.includes(file), `index.html does not reference ${file}`);
     assert.equal(existsSync(join(process.cwd(), 'web', file)), true, `${file} missing`);
   }
@@ -84,4 +91,9 @@ test('web studio exposes keyboard-operable viewport controls and standalone titl
   assert.doesNotMatch(html, /class="eyebrow"|class="lede"/);
   assert.match(css, /touch-action:\s*pan-y/);
   assert.match(css, /:focus-visible/);
+});
+
+test('browser CAD bundle is fresh generated output from the Node CAD sources', async () => {
+  const { buildWebCadBundle } = await import('../tools/build-web-cad.js');
+  assert.equal(readFileSync(join(process.cwd(), 'web', 'js', 'cad-bundle.js'), 'utf8'), buildWebCadBundle());
 });

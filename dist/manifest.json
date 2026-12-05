@@ -17,68 +17,171 @@
     "stringBom": "string-bom.json"
   },
   "frame": {
-    "triangles": 560,
-    "signedVolume": 9677.520000000046,
+    "triangles": 1896,
+    "signedVolume": 12335.458418434288,
     "watertight": true,
     "positiveVolume": true,
+    "print": {
+      "triangles": 1896,
+      "vertices": 948,
+      "shells": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "orientationMismatches": 0,
+      "degenerateTriangles": 0,
+      "duplicateTriangles": 0,
+      "watertight": true,
+      "signedVolume": 12335.459166334436,
+      "surfaceArea": 10415.260299631784,
+      "bounds": {
+        "min": {
+          "x": -74.0999984741211,
+          "y": -83.0999984741211,
+          "z": 0
+        },
+        "max": {
+          "x": 74.0999984741211,
+          "y": 83.0999984741211,
+          "z": 26.700000762939453
+        },
+        "size": {
+          "x": 148.1999969482422,
+          "y": 166.1999969482422,
+          "z": 26.700000762939453
+        }
+      },
+      "zmin": 0,
+      "zmax": 26.700000762939453,
+      "bedContactArea": 107.359975471496,
+      "downFacingArea": 4542.535681207615,
+      "elevatedOverhangHeight": 0.25,
+      "overhang45Area": 0,
+      "maxOverhangAngle": 39.35575011149493
+    },
     "constraints": {
       "minStructuralWall": 3,
       "structuralWallOk": true,
-      "bedX": 149,
-      "bedY": 167,
+      "bedX": 148.2,
+      "bedY": 166.2,
       "bedFitOk": true,
       "bounds": {
         "min": {
-          "x": -74.5,
-          "y": -83.5,
-          "z": -11.713052382876704
+          "x": -74.1,
+          "y": -83.1,
+          "z": 0
         },
         "max": {
-          "x": 74.5,
-          "y": 83.5,
-          "z": 11.573782956388467
+          "x": 74.1,
+          "y": 83.1,
+          "z": 26.7
         },
         "size": {
-          "x": 149,
-          "y": 167,
-          "z": 23.28683533926517
+          "x": 148.2,
+          "y": 166.2,
+          "z": 26.7
         }
       }
     },
     "anchorCount": 36
   },
   "cradle": {
-    "triangles": 252,
-    "signedVolume": 116971.04000000001,
+    "triangles": 382,
+    "signedVolume": 110366.8674752,
     "watertight": true,
     "positiveVolume": true,
+    "print": {
+      "triangles": 382,
+      "vertices": 193,
+      "shells": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "orientationMismatches": 0,
+      "degenerateTriangles": 0,
+      "duplicateTriangles": 0,
+      "watertight": true,
+      "signedVolume": 110366.8678344451,
+      "surfaceArea": 58104.86765133961,
+      "bounds": {
+        "min": {
+          "x": -78.5,
+          "y": -87.5,
+          "z": 0
+        },
+        "max": {
+          "x": 78.5,
+          "y": 87.5,
+          "z": 8.600000381469727
+        },
+        "size": {
+          "x": 157,
+          "y": 175,
+          "z": 8.600000381469727
+        }
+      },
+      "zmin": 0,
+      "zmax": 8.600000381469727,
+      "bedContactArea": 27475,
+      "downFacingArea": 0,
+      "elevatedOverhangHeight": 0.25,
+      "overhang45Area": 0,
+      "maxOverhangAngle": 0
+    },
     "constraints": {
       "clearancePerSide": 0.4,
       "clearanceOk": true,
       "minStructuralWall": 2.4,
       "structuralWallOk": true,
-      "bedX": 159.3,
-      "bedY": 177.3,
+      "bedX": 157,
+      "bedY": 175,
       "bedFitOk": true,
       "bounds": {
         "min": {
-          "x": -79.65,
-          "y": -88.65,
+          "x": -78.5,
+          "y": -87.5,
           "z": 0
         },
         "max": {
-          "x": 79.65,
-          "y": 88.65,
-          "z": 38.3
+          "x": 78.5,
+          "y": 87.5,
+          "z": 8.6
         },
         "size": {
-          "x": 159.3,
-          "y": 177.3,
-          "z": 38.3
+          "x": 157,
+          "y": 175,
+          "z": 8.6
         }
       }
     },
-    "pocketCount": 4
+    "seatCount": 4
+  },
+  "assembly": {
+    "pose": {
+      "translation": [
+        0,
+        0,
+        4
+      ],
+      "axisOrder": "x,y,z in millimetres"
+    },
+    "insertionPath": {
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "travel": 10
+    },
+    "intersectionVolume": 0,
+    "intersects": false,
+    "seatedClearance": 0.3999999999999999,
+    "insertionClearanceLowerBound": 0.37771849602267105,
+    "insertionClearanceCertified": true,
+    "insertionWorstPair": [
+      "beam-u-minus",
+      "post-3-m"
+    ],
+    "minRequiredClearance": 0.35,
+    "ok": true
   },
   "curvature": {
     "center": {

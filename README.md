@@ -3,12 +3,12 @@
 A zero-dependency, local-only mathematics-and-CAD project for a doubly-ruled hyperbolic paraboloid string sculpture. It generates:
 
 - a parametric string-art frame for `z = x²/a² − y²/b²` with indexed anchor valleys on both ruling families;
-- a snap-fit tabletop display cradle with nominal 0.40 mm per-side FDM clearance;
+- a clearance-fit tabletop display cradle with open locating collars and nominal 0.40 mm per-side FDM clearance;
 - binary STL files in millimetres;
 - an exact string-length JSON BOM;
 - a deterministic SVG assembly/string-cutting template;
 - an offline HTML5 Canvas studio for rotating, tuning, inspecting, and exporting the design;
-- a library-free parametric OpenSCAD companion file.
+- a library-free parametric OpenSCAD saddle-and-rulings visualizer (not a print-CAD source).
 
 Everything is generated locally. There are no npm dependencies, CDN references, network calls, accounts, tracking pixels, or build-time services.
 
@@ -34,7 +34,7 @@ Generated outputs are written to the selected output directory:
 | File | Purpose |
 | --- | --- |
 | `hypar-frame.stl` | Binary STL string-art frame |
-| `hypar-display-cradle.stl` | Binary STL snap-fit display cradle |
+| `hypar-display-cradle.stl` | Binary STL clearance-fit display cradle |
 | `assembly-string-template.svg` | Deterministic indexed layout and cutting template |
 | `string-bom.json` | Exact endpoints and per-string lengths |
 | `manifest.json` | Parameters, validation metrics, constraints, and proof statements |
@@ -114,25 +114,29 @@ The default parameter set is `a=24`, `b=27`, `span=3`, nine strings per family.
 
 | Part | Checked property | Default result |
 | --- | --- | --- |
-| Frame | XY footprint | 149.0 × 167.0 mm |
-| Frame | minimum modeled structural feature | 3.0 mm |
-| Frame | topology | watertight, edge-manifold, positive signed volume |
-| Cradle | XY footprint | 159.3 × 177.3 mm |
-| Cradle | snap clearance | 0.40 mm per side |
-| Cradle | minimum modeled structural feature | 2.4 mm |
-| Cradle | topology | watertight, edge-manifold, positive signed volume |
+| Frame | XY footprint | 148.2 × 166.2 mm |
+| Frame | nominal beam width | 3.0 mm (tapered keel edges are intentional print-orientation geometry) |
+| Frame | direct binary-STL printability | one watertight shell, zmin 0.0 mm, planar bed contact, 0.0 mm² elevated overhang over 45° |
+| Cradle | XY footprint | 157.0 × 175.0 mm |
+| Cradle | locating clearance | 0.40 mm per side in the seated pose |
+| Cradle | nominal collar wall thickness | 2.4 mm |
+| Cradle | direct binary-STL printability | one watertight shell, zmin 0.0 mm, planar bed contact, 0.0 mm² elevated overhang over 45° |
 
-The automated tests verify the 180 × 180 mm bed bounds, minimum 2.4 mm structural wall target, minimum 0.35 mm clearance target, positive volume, exact binary STL byte counts, edge-manifold topology, deterministic regeneration, and deterministic SVG output.
+The automated tests verify the 180 × 180 mm bed bounds, minimum 2.4 mm structural wall target, minimum 0.35 mm clearance target, positive volume, exact binary STL byte counts, one-shell watertight topology, zero boundary/non-manifold/degenerate/duplicate triangles, zmin exactly 0, planar bed contact, zero elevated overhang area over 45°, zero nonadjacent intersecting triangle pairs, certified assembly clearance, deterministic regeneration, and deterministic SVG output. `npm run verify:stl` rereads the exported binary STL bytes directly.
 
-The frame hoop is a continuous closed sweep. Indexing teeth intentionally overlap the hoop so common slicers fuse them; each individual exported shell is closed. The physical “notch” is the clear valley between adjacent teeth, indexed by the SVG and BOM labels.
+The frame is a fused union of four keeled beams, indexing fins, and four corner foot blocks. The keeled underside keeps every elevated downward face within the 45° support-free design limit. The physical “notch” is the clear valley between adjacent fins, indexed by the SVG and BOM labels. The cradle is a fused plate with four open locating collars; it is not represented as a snap-fit or as a physically tested assembly.
 
 ## Repository layout
 
 ```text
-openscad/hypar_frame.scad    Parametric library-free OpenSCAD companion
+openscad/hypar_frame.scad    Parametric library-free saddle/ruling visualizer (not a print-CAD source)
 src/math/saddle.js           Exact saddle, ruling, curvature, and BOM math
 src/geometry/mesh.js         Mesh construction, validation, binary STL writer/parser
-src/geometry/model.js        Printable frame and snap-fit cradle generators
+src/geometry/model.js        Printable fused frame and clearance-fit cradle generators
+src/geometry/csg.js          Exact convex-piece fusion and assembly clearance queries
+src/geometry/analysis.js     Direct triangle/STL printability analysis
+src/verify-stl.js            Direct binary STL verification CLI
+tools/build-web-cad.js       Generator for the browser CAD bundle
 src/export/svg.js            Deterministic SVG template exporter
 src/cli.js                   Local generation CLI
 test/*.test.js               node:test deterministic verification suite

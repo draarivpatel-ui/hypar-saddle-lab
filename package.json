@@ -5,8 +5,9 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "node src/cli.js",
-    "test": "node --test"
+    "build": "node tools/build-web-cad.js && node src/cli.js",
+    "test": "node --test",
+    "verify:stl": "node src/verify-stl.js"
   },
   "engines": {
     "node": ">=20"
